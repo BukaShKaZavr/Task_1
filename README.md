@@ -1,24 +1,30 @@
-## Задание 1: Юнит-тесты
+# Stellar Burgers · Unit
 
-### Автотесты для проверки программы, которая помогает заказать бургер в Stellar Burgers
+Проверяю, как конструктор рассчитывает цену, меняет порядок ингредиентов и формирует чек. Тесты работают локально без браузера и сервера.
 
-### Реализованные сценарии
+## Что внутри
 
-Созданы юнит-тесты, покрывающие классы `Bun`, `Burger`, `Ingredient`, `Database`
+- [Расчёт цены и чек](tests/test_burger.py) — две половинки булочки, ингредиенты и их порядок. Для сравнения дробных цен использую `pytest.approx` с абсолютным допуском 1e-8.
+- [Булочки](tests/test_bun.py) и [ингредиенты](tests/test_ingredient.py) — имя, тип и цена на параметризованных данных.
+- [Каталог](tests/test_database.py) — состав и количество позиций.
 
-Процент покрытия 100% (отчет: `htmlcov/index.html`)
+Локальный прогон на Python 3.12 — 19 пройденных кейсов. Покрытие исполняемых строк модулей bun, burger, database и ingredient — 67 из 67. Метрика относится только к этим четырём модулям.
 
-### Структура проекта
+## Запуск
 
-- `praktikum` - пакет, содержащий код программы
-- `tests` - пакет, содержащий тесты, разделенные по классам. Например, `bun_test.py`, `burger_test.py` и т.д.
+Python 3.12. Выполняй команды из корня этого репозитория в отдельном виртуальном окружении.
 
-### Запуск автотестов
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest --collect-only -q tests
+```
 
-**Установка зависимостей**
+В Linux или macOS для активации используй `source .venv/bin/activate`. Ожидается 19 кейсов.
 
-> `$ pip install -r requirements.txt`
+```sh
+python -m pytest -q tests --cov=bun --cov=burger --cov=database --cov=ingredient --cov-report=term-missing
+```
 
-**Запуск автотестов и создание HTML-отчета о покрытии**
-
->  `$ pytest --cov=praktikum --cov-report=html`
+[GitHub Actions](.github/workflows/checks.yml) запускает юнит-тесты и выводит покрытие.
